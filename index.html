@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ausome Learning Minds — Staff Leave &amp; Operations Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Modern login / auth field styling */
+    #login-view .login-card .form-group {
+      margin-bottom: 16px;
+    }
+    #login-view .login-card .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: #6b7280;
+      margin-bottom: 6px;
+    }
+    #login-view .login-card input[type="email"],
+    #login-view .login-card input[type="password"],
+    #login-view .login-card input[type="text"] {
+      width: 100%;
+      box-sizing: border-box;
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1.5px solid #e8e6f5;
+      background: #f4f3fa;
+      color: #1e1b3a;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      line-height: 1.4;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    #login-view .login-card input::placeholder {
+      color: #a1a1b5;
+    }
+    #login-view .login-card input:hover {
+      border-color: #d0cce8;
+      background: #f7f6fc;
+    }
+    #login-view .login-card input:focus {
+      border-color: #635bff;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(99, 91, 255, 0.18);
+    }
+    /* Kill the ugly browser autofill yellow/grey box */
+    #login-view .login-card input:-webkit-autofill,
+    #login-view .login-card input:-webkit-autofill:hover,
+    #login-view .login-card input:-webkit-autofill:focus {
+      -webkit-text-fill-color: #1e1b3a;
+      -webkit-box-shadow: 0 0 0 1000px #f4f3fa inset !important;
+      box-shadow: 0 0 0 1000px #f4f3fa inset !important;
+      border: 1.5px solid #e8e6f5;
+      transition: background-color 9999s ease-in-out 0s;
+      caret-color: #1e1b3a;
+    }
+    #login-view .login-card input:-webkit-autofill:focus {
+      -webkit-box-shadow: 0 0 0 1000px #ffffff inset, 0 0 0 3px rgba(99, 91, 255, 0.18) !important;
+      box-shadow: 0 0 0 1000px #ffffff inset, 0 0 0 3px rgba(99, 91, 255, 0.18) !important;
+      border-color: #635bff;
+    }
+  </style>
+</head>
+<body data-theme="purple-clean" data-density="comfortable" data-font="medium">
+
+  <div id="toast-banner" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- LOGIN SCREEN -->
+  <section id="login-view" class="view active">
+    <div class="login-backdrop-blobs" aria-hidden="true">
+      <span class="blob blob-1"></span>
+      <span class="blob blob-2"></span>
+      <span class="blob blob-3"></span>
+    </div>
+    <div class="login-card">
+      <div class="brand-box">
+        <svg class="logo-svg" viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="18" r="10" fill="#6C5CE7"/>
+          <circle cx="60" cy="34" r="3" fill="#46B1E6"/>
+          <path d="M60 40C60 40 56 54 46 57C54 59 66 59 74 57C64 54 60 40 60 40Z" fill="#46B1E6"/>
+          <ellipse cx="60" cy="60" rx="28" ry="6" stroke="#6C5CE7" stroke-width="3"/>
+          <path d="M22 65C32 73 88 73 98 65" stroke="#6C5CE7" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+        <h1>Ausome Learning Minds</h1>
+        <p class="motto">DROP BY DROP WE LEARN</p>
+      </div>
+
+      <div class="auth-mode-switch" style="display:flex;gap:8px;margin-bottom:18px">
+        <button type="button" id="show-login-mode" class="btn-primary" style="flex:1">Sign In</button>
+        <button type="button" id="show-signup-mode" class="btn-outline-pill" style="flex:1">Create Account</button>
+      </div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-email">Email address</label>
+          <input type="email" id="login-email" autocomplete="username" required placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" autocomplete="current-password" minlength="8" required placeholder="Your password" />
+        </div>
+        <button type="submit" class="btn-primary full-width">
+          <span class="material-symbols-rounded btn-icon" aria-hidden="true">login</span>
+          <span>Sign In</span>
+        </button>
+      </form>
+
+      <form id="signup-form" style="display:none">
+        <div class="form-group">
+          <label for="signup-name">Full name</label>
+          <input type="text" id="signup-name" autocomplete="name" required maxlength="100" placeholder="Your full name" />
+        </div>
+        <div class="form-group">
+          <label for="signup-email">Email address</label>
+          <input type="email" id="signup-email" autocomplete="username" required placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="signup-password">Create password</label>
+          <input type="password" id="signup-password" autocomplete="new-password" minlength="8" required placeholder="At least 8 characters" />
+        </div>
+        <p class="auth-help" style="font-size:.82rem;color:var(--text-muted);margin:0 0 14px">New accounts are created as educator accounts and require administrator approval before portal access.</p>
+        <button type="submit" class="btn-primary full-width">
+          <span class="material-symbols-rounded btn-icon" aria-hidden="true">person_add</span>
+          <span>Create Educator Account</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- TEACHER PORTAL -->
+  <section id="teacher-view" class="view">
+    <div class="portal-frame">
+      <aside class="side-rail">
+        <div class="rail-top">
+          <button type="button" class="rail-brand-btn" id="teacher-rail-home" title="Overview">
+            <svg viewBox="0 0 120 90" fill="none" class="rail-logo">
+              <circle cx="60" cy="18" r="11" fill="#FFFFFF"/>
+              <circle cx="60" cy="35" r="3.5" fill="#DCE6FF"/>
+              <path d="M60 41C60 41 55 56 44 59C53 61 67 61 76 59C65 56 60 41 60 41Z" fill="#FFFFFF"/>
+              <ellipse cx="60" cy="62" rx="29" ry="6.5" stroke="#FFFFFF" stroke-width="3.2"/>
+              <path d="M20 68C32 77 88 77 100 68" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <nav class="rail-nav" aria-label="Educator Navigation">
+            <button type="button" class="rail-item active" data-teacher-page="dashboard">
+              <span class="material-symbols-rounded rail-icon" aria-hidden="true">explore</span>
+              <span class="rail-label">Overview</span>
+            </button>
+            <button type="button" class="rail-item" data-teacher-page="handover">
+              <span class="material-symbols-rounded rail-icon" aria-hidden="true">handshake</span>
+              <span class="rail-label">Handover</span>
+            </button>
+            <button type="button" class="rail-item" data-teacher-page="history">
+              <span class="material-symbols-rounded rail-icon" aria-hidden="true">view_timeline</span>
+              <span class="rail-label">Leave Log</span>
+            </button>
+            <button type="button" class="rail-item" data-teacher-page="request">
+              <span class="material-symbols-rounded rail-icon" aria-hidden="true">confirmation_number</span>
+              <span class="rail-label">Requests</span>
+              <span class="rail-badge" id="teacher-pending-badge">0</span>
+            </button>
+            <button type="button" class="rail-item" data-teacher-page="chat">
+              <span class="material-symbols-rounded rail-icon" aria-hidden="true">support_agent</span>
+              <span class="rail-label">Staff Comms</span>
+            </button>
+            <button type="button" class="rail-item" data-teacher-page="settings">
+              <span class="material-symbols-rounded rail-icon" aria-hidden="true">auto_fix</span>
+              <span class="rail-label">Preferences</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="rail-bottom">
+          <button type="button" class="rail-util-btn" id="quick-mode-toggle-teacher" title="Toggle Dark / Light Theme">
+            <span class="material-symbols-rounded" aria-hidden="true">dark_mode</span>
+          </button>
+          <button type="button" class="rail-util-btn" id="teacher-logout-btn" title="Sign Out">
+            <span class="material-symbols-rounded" aria-hidden="true">logout</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="main-workspace">
+        <header class="workspace-topbar">
+          <div class="greeting-block">
+            <h2 id="teacher-greeting">Welcome, Mrs Dlamini</h2>
+            <p class="greeting-sub">
+              <span id="teacher-date-header">FRIDAY</span> · <span id="teacher-date-display">11 December 2026</span> · <span id="logged-in-teacher-label">EDUCATOR PORTAL</span>
+            </p>
+          </div>
+
+          <div class="topbar-actions">
+            <button type="button" id="emergency-alert-btn" class="btn-emergency-pill">
+              <span class="material-symbols-rounded btn-icon" aria-hidden="true">medical_services</span>
+              <span>Same-Day Sick Notice</span>
+            </button>
+            <button type="button" id="open-leave-modal-btn" class="btn-new-request">
+              <span class="material-symbols-rounded btn-icon" aria-hidden="true">add_circle</span>
+              <span>New Leave Request</span>
+            </button>
+            <button type="button" class="avatar-chip" id="teacher-avatar-chip" title="Staff Profile &amp; Photo">MD</button>
+            <button type="button" id="teacher-notif-bell" class="icon-circle-btn" title="Latest System Notice">
+              <span class="material-symbols-rounded" aria-hidden="true">notifications_active</span>
+            </button>
+            <button type="button" id="teacher-logout-top-btn" class="icon-circle-btn" title="Sign Out">
+              <span class="material-symbols-rounded" aria-hidden="true">logout</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- PAGE 1: TEACHER DASHBOARD -->
+        <div id="t-page-dashboard" class="subpage active">
+          <section class="stats-hero-row">
+            <div class="stats-card-group">
+              <div class="stat-metric-box">
+                <span class="stat-big-num accent-purple" id="stat-remaining-days">3</span>
+                <span class="stat-desc">Leave Days Available<br />Current Cycle</span>
+              </div>
+              <div class="stat-divider"></div>
+              <div class="stat-metric-box">
+                <span class="stat-big-num accent-teal" id="stat-used-days">7</span>
+                <span class="stat-desc">Leave Days Utilized<br />Current Cycle</span>
+              </div>
+              <div class="stat-divider"></div>
+              <div class="stat-metric-box">
+                <span class="stat-big-num accent-gold" id="stat-breakdown-num">4 / 2 / 1</span>
+                <span class="stat-desc">Sick / Family / Study<br />Remaining Allocation</span>
+              </div>
+            </div>
+
+            <!-- BUSINESSMAN LEANING ON CLOCK ILLUSTRATION -->
+            <div class="clock-balancer-widget" aria-label="Attendance & Allocation Summary">
+              <svg class="clock-balancer-svg" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Background subtle clouds -->
+                <path d="M22 25C25 20 33 20 36 25C40 24 44 27 44 31H18C18 27 20 25 22 25Z" fill="#ECEAF8"/>
+                <path d="M168 32C170 28 176 28 178 32C181 31 184 33 184 36H165C165 33 166 32 168 32Z" fill="#ECEAF8"/>
+                <!-- Ground line -->
+                <line x1="20" y1="118" x2="200" y2="118" stroke="#D5D0F0" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Motion arcs around clock -->
+                <path d="M36 96C26 76 32 50 52 38C64 31 79 30 92 34" stroke="#362C63" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M126 68C130 85 123 103 108 113" stroke="#362C63" stroke-width="1.4" stroke-linecap="round"/>
+                <!-- Clock Outer & Inner Dial -->
+                <circle cx="80" cy="78" r="39" fill="#F6EEF8" stroke="#31245C" stroke-width="4.5"/>
+                <circle cx="80" cy="78" r="29" fill="none" stroke="#31245C" stroke-width="2"/>
+                <!-- Clock Tick Marks -->
+                <rect x="78" y="42" width="4" height="7" rx="2" fill="#E85948"/>
+                <rect x="78" y="107" width="4" height="7" rx="2" fill="#31245C"/>
+                <rect x="44" y="76" width="7" height="4" rx="2" fill="#31245C"/>
+                <rect x="109" y="76" width="7" height="4" rx="2" fill="#31245C"/>
+                <line x1="56" y1="54" x2="60" y2="58" stroke="#31245C" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="104" y1="54" x2="100" y2="58" stroke="#31245C" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="56" y1="102" x2="60" y2="98" stroke="#31245C" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="104" y1="102" x2="100" y2="98" stroke="#31245C" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Subtle inner smile arc -->
+                <path d="M64 93C73 99 87 99 96 93" stroke="#7E72A8" stroke-width="1.5" stroke-linecap="round"/>
+                <!-- Clock Hands -->
+                <line x1="80" y1="78" x2="53" y2="71" stroke="#31245C" stroke-width="4" stroke-linecap="round"/>
+                <line x1="80" y1="78" x2="97" y2="61" stroke="#31245C" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="80" cy="78" r="5" fill="#31245C"/>
+                <!-- Person Leaning on Clock -->
+                <!-- Back leg & shoes -->
+                <path d="M126 74L112 114H102L100 118H117L133 78Z" fill="#2A1F52"/>
+                <path d="M132 74L154 114H165L167 118H149L127 78Z" fill="#352866"/>
+                <!-- Suit Jacket & White Shirt -->
+                <path d="M122 43L142 44L145 77L123 77Z" fill="#352866"/>
+                <polygon points="129,44 138,44 134,64" fill="#FFFFFF"/>
+                <!-- Pink Tie -->
+                <polygon points="133,47 136,47 137,65 134.5,69 132,65" fill="#F06595"/>
+                <!-- Left Arm leaning on top of clock -->
+                <path d="M124 44L103 48L113 55L124 52Z" fill="#352866"/>
+                <path d="M113 48C117 48 120 51 119 56C118 60 113 62 110 59C108 57 109 48 113 48Z" fill="#F783AC"/>
+                <!-- Right Arm bent on hip -->
+                <path d="M141 45L154 58L142 68L138 63L145 57L138 50Z" fill="#352866"/>
+                <circle cx="139" cy="66" r="4" fill="#F783AC"/>
+                <!-- Head, Smile & Hair -->
+                <circle cx="129" cy="34" r="6.5" fill="#F783AC"/>
+                <path d="M122 33L125 31L125 35Z" fill="#F783AC"/>
+                <path d="M125 35C126.5 36.5 128.5 36.5 129.5 35" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round"/>
+                <path d="M119 27C126 26 135 28 137 35C137 38 133 41 131 40C131 36 129 33 124 31Z" fill="#231942"/>
+              </svg>
+              <div class="clock-balancer-meta">
+                <span class="clock-time-txt" id="live-portal-clock">08:00</span>
+                <span class="clock-status-txt" id="teacher-status-badge">Active</span>
+                <div class="dots-row" id="leave-dots"></div>
+                <span class="micro-caption" id="leave-balance-text">7 utilized · 3 remaining</span>
+              </div>
+            </div>
+          </section>
+
+          <div class="bento-main-grid">
+            <div class="bento-col-left">
+              <div class="bento-card">
+                <div class="bento-card-head">
+                  <div class="bento-title-group">
+                    <span class="bento-icon-badge" aria-hidden="true">
+                      <span class="material-symbols-rounded">calendar_add_on</span>
+                    </span>
+                    <h3>Leave Submission</h3>
+                  </div>
+                  <button type="button" class="btn-link-soft" data-go-teacher-page="request">Open Request Form →</button>
+                </div>
+                <p class="bento-body-copy">Initiate a formal leave application, select dates on the calendar, and upload supporting documentation or relief worksheets.</p>
+                <button type="button" class="btn-send-request" data-go-teacher-page="request">Proceed to Leave Request Form</button>
+              </div>
+
+              <div class="bento-card">
+                <div class="bento-card-head">
+                  <div class="bento-title-group">
+                    <span class="bento-icon-badge" aria-hidden="true">
+                      <span class="material-symbols-rounded">fact_check</span>
+                    </span>
+                    <h3 id="handover-header">Class Handover &amp; Relief Directives</h3>
+                  </div>
+                  <button type="button" class="btn-link-soft" data-go-teacher-page="handover">Manage Handover →</button>
+                </div>
+                <p id="handover-display" class="bento-body-copy"></p>
+                <div id="handover-file-badge" class="file-chip-row"></div>
+              </div>
+            </div>
+
+            <div class="bento-col-right">
+              <div class="bento-card">
+                <div class="bento-card-head">
+                  <div class="bento-title-group">
+                    <span class="bento-icon-badge" aria-hidden="true">
+                      <span class="material-symbols-rounded">groups</span>
+                    </span>
+                    <h3>My team leaves</h3>
+                  </div>
+                  <button type="button" id="teacher-show-more-team" class="btn-link-soft">Show more →</button>
+                </div>
+                <div id="teacher-team-leaves-list" class="team-leaves-list"></div>
+              </div>
+
+              <div class="bento-card">
+                <div class="bento-card-head">
+                  <div class="bento-title-group">
+                    <span class="bento-icon-badge" aria-hidden="true">
+                      <span class="material-symbols-rounded">event_note</span>
+                    </span>
+                    <h3>Recent Leave Applications</h3>
+                  </div>
+                  <button type="button" class="btn-link-soft" data-go-teacher-page="history">Full Log →</button>
+                </div>
+                <div id="teacher-requests-list" class="latest-leaves-list"></div>
+              </div>
+
+              <div class="bento-card">
+                <div class="bento-card-head">
+                  <div class="bento-title-group">
+                    <span class="bento-icon-badge" aria-hidden="true">
+                      <span class="material-symbols-rounded">campaign</span>
+                    </span>
+                    <h3>Official Notices &amp; Staff Comms</h3>
+                  </div>
+                  <button type="button" class="btn-link-soft" data-go-teacher-page="chat">Open Comms →</button>
+                </div>
+                <div id="mini-chat-preview" class="mini-chat-box"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAGE 2: TEACHER REQUESTS & CALENDAR PAGE -->
+        <div id="t-page-request" class="subpage">
+          <div class="subpage-banner">
+            <div>
+              <h3>Leave Application &amp; Date Selection</h3>
+              <p class="req-dates">Specify leave dates, attach relief materials or medical certification, and submit for review.</p>
+            </div>
+            <button type="button" class="btn-outline-pill" data-go-teacher-page="dashboard">← Return to Overview</button>
+          </div>
+
+          <div class="bento-card">
+            <div class="bento-card-head">
+              <div class="bento-title-group">
+                <span class="bento-icon-badge" aria-hidden="true">
+                  <span class="material-symbols-rounded">calendar_add_on</span>
+                </span>
+                <h3>Leave Application Form</h3>
+              </div>
+              <span class="bento-meta-right" id="inline-pto-remaining">3 leave days remaining</span>
+            </div>
+
+            <form id="inline-leave-form" class="inline-leave-layout">
+              <div class="inline-form-fields">
+                <div class="inline-date-row">
+                  <div class="form-group">
+                    <label for="inline-start-date">Commencement Date</label>
+                    <input type="date" id="inline-start-date" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="inline-end-date">Concluding Date</label>
+                    <input type="date" id="inline-end-date" required />
+                  </div>
+                  <div class="form-group days-narrow">
+                    <label for="inline-days-count">Duration (Days)</label>
+                    <input type="text" id="inline-days-count" value="1" readonly />
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="inline-leave-type">Leave Category</label>
+                    <select id="inline-leave-type">
+                      <option value="Sick">Sick Leave</option>
+                      <option value="Personal">Personal Leave</option>
+                      <option value="Family Responsibility">Family Responsibility Leave</option>
+                      <option value="Study">Study Leave</option>
+                      <option value="Emergency">Emergency Leave</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="inline-duration">Session Allocation</label>
+                    <select id="inline-duration">
+                      <option value="Full Day">Full Day</option>
+                      <option value="Half Day (Morning)">Half Day (Morning Session)</option>
+                      <option value="Half Day (Afternoon)">Half Day (Afternoon Session)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="inline-classes">Affected Classes &amp; Periods</label>
+                  <input type="text" id="inline-classes" placeholder="e.g. Grade 6B, Periods 1–6" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="inline-comment">Reason &amp; Handover Notes (Optional)</label>
+                  <textarea id="inline-comment" rows="3" placeholder="Provide reason for leave or relief teaching instructions..."></textarea>
+                </div>
+
+                <div class="inline-file-strip">
+                  <label class="mini-file-btn">
+                    <span class="material-symbols-rounded inline-sym" aria-hidden="true">description</span>
+                    <span>Relief Pack</span>
+                    <input type="file" id="inline-worksheet-file" accept=".pdf,.doc,.docx,.png,.jpg" hidden />
+                  </label>
+                  <span class="mini-file-name" id="inline-worksheet-label">None</span>
+                  <label class="mini-file-btn">
+                    <span class="material-symbols-rounded inline-sym" aria-hidden="true">clinical_notes</span>
+                    <span>Medical Certificate</span>
+                    <input type="file" id="inline-medical-file" accept=".pdf,.doc,.docx,.png,.jpg" hidden />
+                  </label>
+                  <span class="mini-file-name" id="inline-medical-label">None</span>
+                  <label class="inline-check-chip">
+                    <input type="checkbox" id="inline-out-today" checked />
+                    <span>Publish to active absence board</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="inline-mini-cal">
+                <div class="mini-cal-header">
+                  <button type="button" id="cal-prev-month" class="cal-nav-btn">
+                    <span class="material-symbols-rounded cal-sym" aria-hidden="true">chevron_left</span>
+                  </button>
+                  <span id="cal-month-label">December 2026</span>
+                  <button type="button" id="cal-next-month" class="cal-nav-btn">
+                    <span class="material-symbols-rounded cal-sym" aria-hidden="true">chevron_right</span>
+                  </button>
+                </div>
+                <div class="mini-cal-weekdays">
+                  <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+                </div>
+                <div class="mini-cal-days" id="inline-cal-days"></div>
+                <p class="mini-cal-hint">Select dates to set commencement &amp; return dates</p>
+              </div>
+            </form>
+
+            <div class="inline-form-footer">
+              <button type="button" id="save-draft-leave-btn" class="btn-draft-ghost">
+                <span class="material-symbols-rounded btn-icon" aria-hidden="true">save</span>
+                <span>Save Draft</span>
+              </button>
+              <button type="submit" form="inline-leave-form" class="btn-send-request">
+                <span class="material-symbols-rounded btn-icon" aria-hidden="true">send</span>
+                <span>Submit Application</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAGE 3: TEACHER HANDOVER & DOCUMENTS PAGE -->
+        <div id="t-page-handover" class="subpage">
+          <div class="subpage-banner">
+            <div>
+              <h3>Handover Directives &amp; Documentation</h3>
+              <p class="req-dates">Maintain substitute teaching notes, instructional worksheets, and official records.</p>
+            </div>
+            <button type="button" class="btn-outline-pill" data-go-teacher-page="dashboard">← Return to Overview</button>
+          </div>
+
+          <div class="bento-card">
+            <div class="bento-card-head">
+              <div class="bento-title-group">
+                <span class="bento-icon-badge" aria-hidden="true">
+                  <span class="material-symbols-rounded">fact_check</span>
+                </span>
+                <h3>Relief Instructions &amp; Worksheets</h3>
+              </div>
+              <button type="button" id="open-handover-modal-btn" class="btn-link-soft">+ Update Directives</button>
+            </div>
+            <p id="handover-page-copy" class="bento-body-copy"></p>
+
+            <div class="sub-divider"></div>
+
+            <div class="bento-card-head compact-head">
+              <span class="bento-sub-title">Medical &amp; Official Documentation</span>
+              <label for="quick-doc-upload" class="btn-link-soft cursor-pointer">+ Upload Document</label>
+              <input type="file" id="quick-doc-upload" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" hidden />
+            </div>
+            <div id="teacher-docs-list" class="docs-list"></div>
+          </div>
+        </div>
+
+        <!-- PAGE 4: TEACHER LEAVES LIST PAGE -->
+        <div id="t-page-history" class="subpage">
+          <div class="subpage-banner">
+            <div>
+              <h3>Leave Record &amp; Status Log</h3>
+              <p class="req-dates">Complete audit trail of submitted leave requests and administrative decisions.</p>
+            </div>
+            <button type="button" class="btn-outline-pill" data-go-teacher-page="dashboard">← Return to Overview</button>
+          </div>
+
+          <div class="bento-card">
+            <div class="bento-card-head">
+              <div class="bento-title-group">
+                <span class="bento-icon-badge" aria-hidden="true">
+                  <span class="material-symbols-rounded">schedule</span>
+                </span>
+                <h3>Submitted Leave Records</h3>
+              </div>
+              <span class="bento-meta-right" id="my-latest-count">0 records</span>
+            </div>
+            <div id="teacher-history-full-list" class="latest-leaves-list"></div>
+          </div>
+        </div>
+
+        <!-- PAGE 5: TEACHER STAFF CHAT PAGE -->
+        <div id="t-page-chat" class="subpage">
+          <div class="subpage-banner">
+            <div>
+              <h3>Staff Communications &amp; Relief Coordination</h3>
+              <p class="req-dates">Coordinate class cover, share operational updates, and exchange files.</p>
+            </div>
+            <button type="button" class="btn-outline-pill" data-go-teacher-page="dashboard">← Return to Overview</button>
+          </div>
+
+          <div class="bento-card chat-page-card">
+            <div id="teacher-chat-messages-container" class="chat-messages-area"></div>
+            <div id="teacher-chat-selected-file-bar" class="chat-selected-bar" style="display: none;">
+              <span id="teacher-chat-selected-file-name"></span>
+              <button type="button" id="teacher-clear-chat-file-btn" class="btn-link-soft">Remove &times;</button>
+            </div>
+            <form id="teacher-chat-form" class="chat-input-form">
+              <input type="text" id="teacher-chat-input-msg" placeholder="Enter message or attach supporting files..." autocomplete="off" />
+              <label for="teacher-chat-file-input" class="chat-attach-btn cursor-pointer" title="Attach File">
+                <span class="material-symbols-rounded" aria-hidden="true">attach_file</span>
+              </label>
+              <input type="file" id="teacher-chat-file-input" accept="image/*,video/*,.pdf,.doc,.docx,.xls,.xlsx" hidden />
+              <button type="submit" class="btn-primary">
+                <span class="material-symbols-rounded btn-icon" aria-hidden="true">send</span>
+                <span>Transmit</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- PAGE 6: TEACHER PROFILE & SETTINGS PAGE -->
+        <div id="t-page-settings" class="subpage">
+          <div class="subpage-banner">
+            <div>
+              <h3>Staff Profile &amp; Portal Preferences</h3>
+              <p class="req-dates">Manage profile imagery, display themes, alert channels, and account security.</p>
+            </div>
+            <button type="button" class="btn-outline-pill" data-go-teacher-page="dashboard">← Return to Overview</button>
+          </div>
+          <div id="settings-page-mount-teacher"></div>
+        </div>
+
+        <footer class="app-footer">DROP BY DROP WE LEARN</footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMIN / PRINCIPAL PORTAL -->
+  <section id="admin-view" class="view">
+    <div class="portal-frame">
+      <aside class="side-rail">
+        <div class="rail-top">
+          <button type="button" class="rail-brand-btn" title="Executive Overview">
+            <svg viewBox="0 0 120 90" fill="none" class="rail-logo">
+              <circle cx="60" cy="18" r="11" fill="#FFFFFF"/>
+              <circle cx="60" cy="35" r="3.5" fill="#DCE6FF"/>
+              <path d="M60 41C60 41 55 56 44 59C53 61 67 61 76 59C65 56 60 41 60 41Z" fill="#FFFFFF"/>
+              <ellipse cx="60" cy="62" rx="29" ry="6.5" stroke="#FFFFFF" stroke-width="3.2"/>
+              <path d="M20 68C32 77 88 77 100 68" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <nav class="rail-nav" aria-label="Executive Navigation">
+            <button type="button" class="rail-item active" data-admin-page="dashboard">
+              <span class="material-symbols-rounded rail-icon" aria-hidden="true">explore</span>
+              <span class="rail-label">Overview</span>
+            </button>
+            <button type="button" class="rail-item" data-admin-page="calendar">
+              <span class="material-symbols-rounded rail-icon" aria-hidden="true">view_timeline</span>
+              <span class="rail-label">Schedule</span>
+            </button>
+            <button type="button" class="rail-item" data-admin-page="out-today">
+              <span class="material-symbols-rounded rail-icon" aria-hidden="true">person_off</span>
+              <span class="rail-label">Absences</span>
+            </button>
+            <button type="button" class="rail-item" data-admin-page="approvals">
+              <span class="material-symbols-rounded rail-icon" aria-hidden="true">task_alt</span>
+              <span class="rail-label">Approvals</span>
+              <span class="rail-badge" id="admin-pending-rail-badge">0</span>
+            </button>
+            <button type="button" class="rail-item" data-admin-page="chat">
+              <span class="material-symbols-rounded rail-icon" aria-hidden="true">support_agent</span>
+              <span class="rail-label">Staff Comms</span>
+            </button>
+            <button type="button" class="rail-item" data-admin-page="settings">
+              <span class="material-symbols-rounded rail-icon" aria-hidden="true">auto_fix</span>
+              <span class="rail-label">Preferences</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="rail-bottom">
+          <button type="button" class="rail-util-btn" id="quick-mode-toggle-admin" title="Toggle Dark / Light Theme">
+            <span class="material-symbols-rounded" aria-hidden="true">dark_mode</span>
+          </button>
+          <button type="button" class="rail-util-btn" id="logout-btn" title="Sign Out">
+            <span class="material-symbols-rounded" aria-hidden="true">logout</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="main-workspace">
+        <header class="workspace-topbar">
+          <div class="greeting-block">
+            <h2>Executive Administration</h2>
+            <p class="greeting-sub" id="admin-date-meta">Office of the Principal · Friday 11 December 2026 · PRINCIPAL ADMINISTRATION</p>
+          </div>
+
+          <div class="topbar-actions">
+            <input type="search" id="admin-search-input" class="search-pill-input" placeholder="Filter by staff, category, status..." />
+            <button type="button" id="export-csv-btn" class="btn-outline-pill">
+              <span class="material-symbols-rounded btn-icon" aria-hidden="true">file_download</span>
+              <span>Export CSV</span>
+            </button>
+            <button type="button" id="export-pdf-btn" class="btn-outline-pill">
+              <span class="material-symbols-rounded btn-icon" aria-hidden="true">print</span>
+              <span>Print / PDF</span>
+            </button>
+            <button type="button" class="avatar-chip" id="admin-avatar-chip" title="Executive Profile &amp; Photo">PA</button>
+            <button type="button" id="logout-top-admin-btn" class="icon-circle-btn" title="Sign Out">
+              <span class="material-symbols-rounded" aria-hidden="true">logout</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- ADMIN PAGE 1: DASHBOARD -->
+        <div id="a-page-dashboard" class="subpage active">
+          <section class="stats-hero-row">
+            <div class="stats-card-group">
+              <div class="stat-metric-box">
+                <span class="stat-big-num accent-purple" id="out-count-badge">3 / 38</span>
+                <span class="stat-desc">Staff Absent Today<br />Live Register</span>
+              </div>
+              <div class="stat-divider"></div>
+              <div class="stat-metric-box">
+                <span class="stat-big-num accent-teal" id="pending-count-pill">2 Pending</span>
+                <span class="stat-desc">Pending Executive<br />Review</span>
+              </div>
+              <div class="stat-divider"></div>
+              <div class="stat-metric-box">
+                <span class="stat-big-num accent-gold" id="admin-attendance-rate">92.1%</span>
+                <span class="stat-desc">Daily Staff<br />Attendance Rate</span>
+              </div>
+            </div>
+
+            <!-- BUSINESSMAN LEANING ON CLOCK ILLUSTRATION -->
+            <div class="clock-balancer-widget" aria-label="Attendance & Operational Status">
+              <svg class="clock-balancer-svg" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Background subtle clouds -->
+                <path d="M22 25C25 20 33 20 36 25C40 24 44 27 44 31H18C18 27 20 25 22 25Z" fill="#ECEAF8"/>
+                <path d="M168 32C170 28 176 28 178 32C181 31 184 33 184 36H165C165 33 166 32 168 32Z" fill="#ECEAF8"/>
+                <!-- Ground line -->
+                <line x1="20" y1="118" x2="200" y2="118" stroke="#D5D0F0" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Motion arcs around clock -->
+                <path d="M36 96C26 76 32 50 52 38C64 31 79 30 92 34" stroke="#362C63" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M126 68C130 85 123 103 108 113" stroke="#362C63" stroke-width="1.4" stroke-linecap="round"/>
+                <!-- Clock Outer & Inner Dial -->
+                <circle cx="80" cy="78" r="39" fill="#F6EEF8" stroke="#31245C" stroke-width="4.5"/>
+                <circle cx="80" cy="78" r="29" fill="none" stroke="#31245C" stroke-width="2"/>
+                <!-- Clock Tick Marks -->
+                <rect x="78" y="42" width="4" height="7" rx="2" fill="#E85948"/>
+                <rect x="78" y="107" width="4" height="7" rx="2" fill="#31245C"/>
+                <rect x="44" y="76" width="7" height="4" rx="2" fill="#31245C"/>
+                <rect x="109" y="76" width="7" height="4" rx="2" fill="#31245C"/>
+                <line x1="56" y1="54" x2="60" y2="58" stroke="#31245C" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="104" y1="54" x2="100" y2="58" stroke="#31245C" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="56" y1="102" x2="60" y2="98" stroke="#31245C" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="104" y1="102" x2="100" y2="98" stroke="#31245C" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Subtle inner smile arc -->
+                <path d="M64 93C73 99 87 99 96 93" stroke="#7E72A8" stroke-width="1.5" stroke-linecap="round"/>
+                <!-- Clock Hands -->
+                <line x1="80" y1="78" x2="53" y2="71" stroke="#31245C" stroke-width="4" stroke-linecap="round"/>
+                <line x1="80" y1="78" x2="97" y2="61" stroke="#31245C" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="80" cy="78" r="5" fill="#31245C"/>
+                <!-- Person Leaning on Clock -->
+                <!-- Back leg & shoes -->
+                <path d="M126 74L112 114H102L100 118H117L133 78Z" fill="#2A1F52"/>
+                <path d="M132 74L154 114H165L167 118H149L127 78Z" fill="#352866"/>
+                <!-- Suit Jacket & White Shirt -->
+                <path d="M122 43L142 44L145 77L123 77Z" fill="#352866"/>
+                <polygon points="129,44 138,44 134,64" fill="#FFFFFF"/>
+                <!-- Pink Tie -->
+                <polygon points="133,47 136,47 137,65 134.5,69 132,65" fill="#F06595"/>
+                <!-- Left Arm leaning on top of clock -->
+                <path d="M124 44L103 48L113 55L124 52Z" fill="#352866"/>
+                <path d="M113 48C117 48 120 51 119 56C118 60 113 62 110 59C108 57 109 48 113 48Z" fill="#F783AC"/>
+                <!-- Right Arm bent on hip -->
+                <path d="M141 45L154 58L142 68L138 63L145 57L138 50Z" fill="#352866"/>
+                <circle cx="139" cy="66" r="4" fill="#F783AC"/>
+                <!-- Head, Smile & Hair -->
+                <circle cx="129" cy="34" r="6.5" fill="#F783AC"/>
+                <path d="M122 33L125 31L125 35Z" fill="#F783AC"/>
+                <path d="M125 35C126.5 36.5 128.5 36.5 129.5 35" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round"/>
+                <path d="M119 27C126 26 135 28 137 35C137 38 133 41 131 40C131 36 129 33 124 31Z" fill="#231942"/>
+              </svg>
+              <div class="alert-strip">
+                <span id="admin-alert-bar-text"><strong>Dispatch Notice:</strong> Synchronizing...</span>
+                <span class="live-chip">LIVE SYNC</span>
+              </div>
+            </div>
+          </section>
+
+          <div class="bento-main-grid">
+            <div class="bento-col-left">
+              <div class="bento-card">
+                <div class="bento-card-head">
+                  <div class="bento-title-group">
+                    <span class="bento-icon-badge" aria-hidden="true">
+                      <span class="material-symbols-rounded">person_off</span>
+                    </span>
+                    <h3>Active Absences Today</h3>
+                  </div>
+                  <button type="button" class="btn-link-soft" data-go-admin-page="out-today">Full Absence Register →</button>
+                </div>
+                <div id="whos-out-grid" class="out-cards-grid"></div>
+              </div>
+            </div>
+
+            <div class="bento-col-right">
+              <div class="bento-card">
+                <div class="bento-card-head">
+                  <div class="bento-title-group">
+                    <span class="bento-icon-badge" aria-hidden="true">
+                      <span class="material-symbols-rounded">approval</span>
+                    </span>
+                    <h3>Pending Approvals</h3>
+                  </div>
+                  <button type="button" class="btn-link-soft" data-go-admin-page="approvals">Review Queue →</button>
+                </div>
+                <div id="admin-dashboard-pending-preview" class="latest-leaves-list"></div>
+              </div>
+
+              <div class="bento-card">
+                <div class="bento-card-head">
+                  <div class="bento-title-group">
+                    <span class="bento-icon-badge" aria-hidden="true">
+                      <span class="material-symbols-rounded">monitoring</span>
+                    </span>
+                    <h3>Attendance &amp; Leave Metrics</h3>
+                  </div>
+                  <button type="button" id="reset-demo-btn" class="btn-link-soft">Restore Baseline Data</button>
+                </div>
+                <div class="hr-stats-grid" id="hr-stats-grid"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADMIN PAGE 2: WHO'S OUT TODAY PAGE -->
+        <div id="a-page-out-today" class="subpage">
+          <div class="subpage-banner">
+            <div>
+              <h3>Active Absence Register &amp; Cover Allocation</h3>
+              <p class="req-dates">Assign relief educators to scheduled classes or record staff return to duty.</p>
+            </div>
+            <button type="button" class="btn-outline-pill" data-go-admin-page="dashboard">← Return to Overview</button>
+          </div>
+          <div class="bento-card">
+            <div id="whos-out-page-grid" class="out-cards-grid"></div>
+          </div>
+        </div>
+
+        <!-- ADMIN PAGE 3: APPROVALS & REQUESTS PAGE -->
+        <div id="a-page-approvals" class="subpage">
+          <div class="subpage-banner">
+            <div>
+              <h3>Leave Requests &amp; Authorization Queue</h3>
+              <p class="req-dates">Review, approve, or decline educator leave submissions and filter records.</p>
+            </div>
+            <button type="button" class="btn-outline-pill" data-go-admin-page="dashboard">← Return to Overview</button>
+          </div>
+
+          <div class="bento-card">
+            <div class="bento-card-head">
+              <div class="bento-title-group">
+                <span class="bento-icon-badge" aria-hidden="true">
+                  <span class="material-symbols-rounded">approval</span>
+                </span>
+                <h3>Master Leave Register</h3>
+              </div>
+              <select id="admin-status-filter" class="mini-filter-select">
+                <option value="ALL">All Statuses</option>
+                <option value="Pending">Pending Only</option>
+                <option value="Approved">Approved</option>
+                <option value="Rejected">Declined</option>
+              </select>
+            </div>
+            <div class="table-scroll">
+              <table class="leave-table">
+                <thead>
+                  <tr>
+                    <th>STAFF MEMBER</th>
+                    <th>CATEGORY &amp; SESSION</th>
+                    <th>DATES</th>
+                    <th>DOCUMENTATION</th>
+                    <th class="text-right">DECISION</th>
+                  </tr>
+                </thead>
+                <tbody id="approvals-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADMIN PAGE 4: MASTER CALENDAR PAGE -->
+        <div id="a-page-calendar" class="subpage">
+          <div class="subpage-banner">
+            <div>
+              <h3>Institutional Absence Schedule</h3>
+              <p class="req-dates">Inspect projected staff leave and coverage across the weekly timetable.</p>
+            </div>
+            <button type="button" class="btn-outline-pill" data-go-admin-page="dashboard">← Return to Overview</button>
+          </div>
+
+          <div class="bento-card">
+            <div class="bento-card-head">
+              <div class="bento-title-group">
+                <span class="bento-icon-badge" aria-hidden="true">
+                  <span class="material-symbols-rounded">event_note</span>
+                </span>
+                <h3>Weekly Absence Timetable</h3>
+              </div>
+              <span class="bento-meta-right" id="admin-cal-month-label">DEC 2026</span>
+            </div>
+            <div class="week-grid" id="next-week-grid"></div>
+            <div id="calendar-day-detail" class="cal-detail-box">
+              Select a day above to inspect scheduled staff absences.
+            </div>
+            <div class="legend-row">
+              <span><i class="dot purple"></i> Study Leave</span>
+              <span><i class="dot yellow"></i> Family Responsibility</span>
+              <span><i class="dot peach"></i> Personal / Sick Leave</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADMIN PAGE 5: STAFF CHAT PAGE -->
+        <div id="a-page-chat" class="subpage">
+          <div class="subpage-banner">
+            <div>
+              <h3>Executive &amp; Staff Communications</h3>
+              <p class="req-dates">Issue directives, coordinate relief cover, and share institutional documents.</p>
+            </div>
+            <button type="button" class="btn-outline-pill" data-go-admin-page="dashboard">← Return to Overview</button>
+          </div>
+
+          <div class="bento-card chat-page-card">
+            <div id="admin-chat-messages-container" class="chat-messages-area"></div>
+            <div id="admin-chat-selected-file-bar" class="chat-selected-bar" style="display: none;">
+              <span id="admin-chat-selected-file-name"></span>
+              <button type="button" id="admin-clear-chat-file-btn" class="btn-link-soft">Remove &times;</button>
+            </div>
+            <form id="admin-chat-form" class="chat-input-form">
+              <input type="text" id="admin-chat-input-msg" placeholder="Enter an official notice or attach files..." autocomplete="off" />
+              <label for="admin-chat-file-input" class="chat-attach-btn cursor-pointer" title="Attach File">
+                <span class="material-symbols-rounded" aria-hidden="true">attach_file</span>
+              </label>
+              <input type="file" id="admin-chat-file-input" accept="image/*,video/*,.pdf,.doc,.docx,.xls,.xlsx" hidden />
+              <button type="submit" class="btn-primary">
+                <span class="material-symbols-rounded btn-icon" aria-hidden="true">send</span>
+                <span>Transmit</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- ADMIN PAGE 6: SETTINGS PAGE -->
+        <div id="a-page-settings" class="subpage">
+          <div class="subpage-banner">
+            <div>
+              <h3>Executive Profile &amp; System Preferences</h3>
+              <p class="req-dates">Configure profile imagery, visual themes, notification rules, and data backups.</p>
+            </div>
+            <button type="button" class="btn-outline-pill" data-go-admin-page="dashboard">← Return to Overview</button>
+          </div>
+          <div id="settings-page-mount-admin"></div>
+        </div>
+
+        <footer class="app-footer">DROP BY DROP WE LEARN</footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHARED SETTINGS & PROFILE CONTENT PANEL (MOVED INTO ACTIVE SUBPAGE) -->
+  <div id="shared-settings-panel" class="bento-card">
+    <div class="settings-tabs">
+      <button type="button" class="s-tab active" data-tab="tab-appearance">
+        <span class="material-symbols-rounded tab-sym" aria-hidden="true">palette</span>
+        <span>Theme &amp; Display</span>
+      </button>
+      <button type="button" class="s-tab" data-tab="tab-profile">
+        <span class="material-symbols-rounded tab-sym" aria-hidden="true">account_circle</span>
+        <span>Profile &amp; Credentials</span>
+      </button>
+      <button type="button" class="s-tab" data-tab="tab-notifications">
+        <span class="material-symbols-rounded tab-sym" aria-hidden="true">notifications_active</span>
+        <span>Notifications</span>
+      </button>
+      <button type="button" class="s-tab" data-tab="tab-data">
+        <span class="material-symbols-rounded tab-sym" aria-hidden="true">database</span>
+        <span>System &amp; Backup</span>
+      </button>
+    </div>
+
+    <div id="tab-appearance" class="settings-tab-panel active">
+      <div class="form-group">
+        <label for="theme-select">Theme Preset</label>
+        <select id="theme-select">
+          <option value="purple-clean">Light Mode (White)</option>
+          <option value="purple-dark">Dark Mode (Purple)</option>
+        </select>
+      </div>
+
+      <p class="tracker-caption">Customize individual hex color tokens for a bespoke palette:</p>
+      <div class="color-grid">
+        <div class="form-group">
+          <label for="custom-bg-color">Page Background</label>
+          <input type="color" id="custom-bg-color" value="#F4F3FA" />
+        </div>
+        <div class="form-group">
+          <label for="custom-card-color">Surface / Card</label>
+          <input type="color" id="custom-card-color" value="#FFFFFF" />
+        </div>
+        <div class="form-group">
+          <label for="custom-accent-color">Primary Accent</label>
+          <input type="color" id="custom-accent-color" value="#635BFF" />
+        </div>
+        <div class="form-group">
+          <label for="custom-text-color">Primary Text</label>
+          <input type="color" id="custom-text-color" value="#1E1B3A" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="font-size-select">Typography Scale</label>
+          <select id="font-size-select">
+            <option value="small">Compact (14px)</option>
+            <option value="medium" selected>Standard (16px)</option>
+            <option value="large">Large Accessibility (18px)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="density-select">Layout Density</label>
+          <select id="density-select">
+            <option value="compact">Compact Spacing</option>
+            <option value="comfortable" selected>Standard Spacing</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-profile" class="settings-tab-panel">
+      <div class="profile-photo-card">
+        <div class="profile-photo-preview-wrap" id="profile-photo-preview">MD</div>
+        <div class="profile-photo-actions">
+          <div class="req-title" id="profile-preview-name">Mrs Dlamini</div>
+          <div class="req-dates">Upload a profile photograph for header and absence register identification.</div>
+          <div class="profile-btn-row">
+            <label for="profile-photo-input" class="btn-outline-pill cursor-pointer">
+              <span class="material-symbols-rounded btn-icon" aria-hidden="true">add_a_photo</span>
+              <span>Upload Photograph</span>
+            </label>
+            <input type="file" id="profile-photo-input" accept="image/*" hidden />
+            <button type="button" id="remove-profile-photo-btn" class="btn-link-soft">Remove Photograph</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="settings-display-name">Display Name &amp; Role Title</label>
+        <input type="text" id="settings-display-name" placeholder="e.g. Mrs Dlamini — Senior Educator" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="settings-email-input">Official Email Address</label>
+          <input type="email" id="settings-email-input" value="staff@ausomelearning.edu" readonly />
+        </div>
+        <div class="form-group">
+          <label for="settings-phone-input">Telephone Number (SMS Dispatch)</label>
+          <input type="text" id="settings-phone-input" placeholder="+27 82 000 0000" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="settings-status-select">Operational Availability</label>
+          <select id="settings-status-select">
+            <option value="Active">On Campus — Available</option>
+            <option value="In Class">In Session — Teaching</option>
+            <option value="Relief">Available for Relief Cover</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-notifications" class="settings-tab-panel">
+      <div class="form-group checkbox-row">
+        <input type="checkbox" id="settings-notif-check" checked />
+        <label for="settings-notif-check">Enable on-screen status notifications</label>
+      </div>
+      <div class="form-group checkbox-row">
+        <input type="checkbox" id="settings-sound-check" checked />
+        <label for="settings-sound-check">Enable audio alert for incoming Staff Comms messages</label>
+      </div>
+      <div class="form-group checkbox-row">
+        <input type="checkbox" id="settings-email-digest-check" checked />
+        <label for="settings-email-digest-check">Send daily 07:30 SAST absence summary digest</label>
+      </div>
+      <div class="form-group checkbox-row">
+        <input type="checkbox" id="settings-urgent-sms-check" />
+        <label for="settings-urgent-sms-check">Dispatch SMS alert for same-day sick notices</label>
+      </div>
+      <div class="form-group">
+        <label for="settings-quiet-hours">Quiet Hours (Suppress Non-Urgent Audio Alerts)</label>
+        <select id="settings-quiet-hours">
+          <option value="none">Disabled</option>
+          <option value="after-hours">17:00 – 06:30 Daily</option>
+          <option value="weekends">Weekends Only</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="tab-data" class="settings-tab-panel">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="settings-date-format">Date Display Format</label>
+          <select id="settings-date-format">
+            <option value="DD MMM YYYY">01 Dec 2026 (Standard)</option>
+            <option value="YYYY-MM-DD">2026-12-01 (ISO 8601)</option>
+            <option value="DD/MM/YYYY">01/12/2026</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="settings-auto-logout">Session Timeout Policy</label>
+          <select id="settings-auto-logout">
+            <option value="never">Disabled (Persistent Session)</option>
+            <option value="15">15 Minutes of Inactivity</option>
+            <option value="30">30 Minutes of Inactivity</option>
+            <option value="60">60 Minutes of Inactivity</option>
+          </select>
+        </div>
+      </div>
+      <div class="settings-danger-zone">
+        <p class="req-dates">Export a local JSON snapshot of portal data or restore baseline records.</p>
+        <div class="danger-btn-row">
+          <button type="button" id="settings-export-json-btn" class="btn-outline-pill">
+            <span class="material-symbols-rounded btn-icon" aria-hidden="true">file_download</span>
+            <span>Export JSON Backup</span>
+          </button>
+          <button type="button" id="settings-reset-all-btn" class="btn-decline">
+            <span class="material-symbols-rounded btn-icon" aria-hidden="true">restart_alt</span>
+            <span>Reset All Portal Data</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" id="save-settings-btn" class="btn-primary">
+        <span class="material-symbols-rounded btn-icon" aria-hidden="true">save</span>
+        <span>Save Preferences</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- LEAVE SUBMISSION MODAL (+ New Leave Request button) -->
+  <div id="leave-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Submit Leave Application</h3>
+        <button id="close-leave-modal" class="close-btn" type="button">&times;</button>
+      </div>
+      <form id="leave-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="leave-type">Leave Category</label>
+            <select id="leave-type" required>
+              <option value="Sick">Sick Leave</option>
+              <option value="Personal">Personal Leave</option>
+              <option value="Family Responsibility">Family Responsibility Leave</option>
+              <option value="Study">Study Leave</option>
+              <option value="Emergency">Emergency Leave</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="day-duration">Session Allocation</label>
+            <select id="day-duration" required>
+              <option value="Full Day">Full Day(s)</option>
+              <option value="Half Day (Morning)">Half Day (Morning Session)</option>
+              <option value="Half Day (Afternoon)">Half Day (Afternoon Session)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="start-date">Commencement Date</label>
+            <input type="date" id="start-date" required />
+          </div>
+          <div class="form-group">
+            <label for="return-date">Expected Return Date</label>
+            <input type="date" id="return-date" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="affected-classes">Affected Classes &amp; Periods</label>
+          <input type="text" id="affected-classes" placeholder="e.g. Grade 6B, Periods 1–6" required />
+        </div>
+        <div class="form-group">
+          <label for="handover-input">Class Handover &amp; Relief Instructions</label>
+          <textarea id="handover-input" rows="2" placeholder="Specify lesson objectives, materials, and relief tasks..." required></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="worksheet-file">Attach Relief Worksheet</label>
+            <input type="file" id="worksheet-file" accept=".pdf,.doc,.docx,.png,.jpg" />
+          </div>
+          <div class="form-group">
+            <label for="medical-file">Medical Certificate</label>
+            <input type="file" id="medical-file" accept=".pdf,.doc,.docx,.png,.jpg" />
+          </div>
+        </div>
+        <div class="form-group checkbox-row">
+          <input type="checkbox" id="out-today-check" checked />
+          <label for="out-today-check">Publish immediately to Active Absences Today</label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancel-leave-btn" class="btn-outline-pill">Cancel</button>
+          <button type="submit" class="btn-primary">Submit Application</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- HANDOVER MODAL -->
+  <div id="handover-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Update Handover Directives &amp; Materials</h3>
+        <button id="close-handover-modal" class="close-btn" type="button">&times;</button>
+      </div>
+      <form id="handover-only-form">
+        <div class="form-group">
+          <label for="handover-only-classes">Classes &amp; Periods</label>
+          <input type="text" id="handover-only-classes" placeholder="e.g. Grade 6B, Periods 1–6" required />
+        </div>
+        <div class="form-group">
+          <label for="handover-only-notes">Lesson Plan &amp; Relief Directives</label>
+          <textarea id="handover-only-notes" rows="3" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="handover-only-file">Upload Relief Worksheet</label>
+          <input type="file" id="handover-only-file" accept=".pdf,.doc,.docx,.png,.jpg" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancel-handover-btn" class="btn-outline-pill">Cancel</button>
+          <button type="submit" class="btn-primary">Save Directives</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- COVER ASSIGNMENT MODAL -->
+  <div id="cover-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Assign Relief Coverage</h3>
+        <button id="close-cover-modal" class="close-btn" type="button">&times;</button>
+      </div>
+      <form id="cover-form">
+        <input type="hidden" id="cover-record-id" />
+        <p id="cover-teacher-info" class="modal-subtext"></p>
+        <div class="form-group">
+          <label for="cover-preset-select">Designated Relief Staff</label>
+          <select id="cover-preset-select">
+            <option value="">-- Select Relief Staff --</option>
+            <option value="MS BOTHA">Ms Botha — Internal Relief</option>
+            <option value="MRS JOUBERT">Mrs Joubert — Open Periods 1–4</option>
+            <option value="MR KHUMALO">Mr Khumalo — Open Periods 3–6</option>
+            <option value="EXTERNAL: MR VAN WYK">External Relief: Mr Van Wyk</option>
+            <option value="EXTERNAL: MS NKOSI">External Relief: Ms Nkosi</option>
+            <option value="CUSTOM">Specify Custom Name...</option>
+          </select>
+        </div>
+        <div class="form-group" id="custom-cover-group" style="display: none;">
+          <label for="cover-staff-input">Custom Relief Educator Name</label>
+          <input type="text" id="cover-staff-input" placeholder="e.g. MR MOKOENA" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancel-cover-btn" class="btn-outline-pill">Cancel</button>
+          <button type="submit" class="btn-primary">Confirm Assignment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
